@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>NotchKit</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>nookwidget</string>
+			</array>
+			<key>CFBundleTypeName</key>
+			<string>NotchKit Widget</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSTypeIsPackage</key>
+			<true/>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.9.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>NotchKit URL Scheme</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>notchkit</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>10</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>NotchKit uses Apple Events to control media apps and run shortcuts.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>NotchKit needs calendar access to display your upcoming events in the calendar widget.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>NotchKit needs calendar access for the calendar widget.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>NotchKit uses the camera for the Mirror widget.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>NotchKit uses your location to show local weather in the weather widget.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>NotchKit uses audio input access for media playback detection.</string>
+</dict>
+</plist>

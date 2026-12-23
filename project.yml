@@ -1,0 +1,77 @@
+name: NotchKit
+options:
+  bundleIdPrefix: com.notchkit
+  deploymentTarget:
+    macOS: "14.6"
+  xcodeVersion: "16.3"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    # Data-race checking. `targeted` checks code that has adopted concurrency
+    # (Sendable, async, @MainActor-annotated types) without the full-codebase
+    # noise of `complete`. In Swift 5 language mode violations surface as
+    # warnings, so this is a safe ratchet: it enforces isolation on the types
+    # we annotate @MainActor while leaving un-migrated code untouched.
+    SWIFT_STRICT_CONCURRENCY: targeted
+    MACOSX_DEPLOYMENT_TARGET: "14.6"
+    ENABLE_HARDENED_RUNTIME: YES
+    # Sign every build with the same team identity. "Sign to Run Locally"
+    # (ad-hoc) gives each build a new code hash, and TCC ties an ad-hoc app's
+    # grants to that hash -- so every rebuild re-prompted for Calendar,
+    # Desktop, Camera, etc. A team-signed app is matched by bundle id + team,
+    # which survives rebuilds. Project-level so the test bundle shares the
+    # team; hardened-runtime library validation rejects a mismatched one.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "Developer ID Application"
+    DEVELOPMENT_TEAM: KBUT93GX9U
+    ARCHS: "$(ARCHS_STANDARD)"
+    ONLY_ACTIVE_ARCH: NO
+    PRODUCT_NAME: NotchKit
+
+targets:
+  NotchKit:
+    type: application
+    platform: macOS
+    sources:
+      - path: NotchKit
+        excludes:
+          - "Resources/Info.plist"
+          - "**/*.entitlements"
+    settings:
+      base:
+        INFOPLIST_FILE: NotchKit/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: NotchKit/Resources/NotchKit.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.notchkit.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        GENERATE_INFOPLIST_FILE: NO
+    resources:
+      - path: NotchKit/Resources/Assets.xcassets
+
+  NotchKitTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: NotchKitTests
+    dependencies:
+      - target: NotchKit
+    settings:
+      base:
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/NotchKit.app/Contents/MacOS/NotchKit"
+        # The app target sets GENERATE_INFOPLIST_FILE: NO and points at a
+        # checked-in Info.plist. The test bundle has neither, so code signing
+        # failed and the suite could not run at all. Let Xcode synthesise one.
+        GENERATE_INFOPLIST_FILE: YES
+        # settings.base sets PRODUCT_NAME: NotchKit for every target, so the
+        # test bundle tried to emit NotchKit.swiftmodule alongside the app's --
+        # "Multiple commands produce ... NotchKit.swiftmodule". Name the test
+        # product after its own target.
+        PRODUCT_NAME: "$(TARGET_NAME)"
